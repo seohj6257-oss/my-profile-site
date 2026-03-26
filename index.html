@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>서하진 | 포트폴리오</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#eef2ff',
+            primary: '#2563eb',
+            'primary-dark': '#1d4ed8',
+            dark: '#1a1a2e',
+          },
+          fontFamily: {
+            sans: ['"Pretendard"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans KR', system-ui, sans-serif; }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .highlight {
+      background: linear-gradient(transparent 60%, #fbbf24 60%);
+      display: inline;
+    }
+  </style>
+</head>
+<body class="bg-bg text-gray-800">
+
+  <!-- Header -->
+  <header class="fixed top-0 w-full bg-bg/80 backdrop-blur-md z-50">
+    <nav class="max-w-6xl mx-auto px-8 py-5 flex items-center justify-between">
+      <span class="text-lg font-bold tracking-tight">👋 Hi, 하진</span>
+
+      <div class="hidden md:flex items-center gap-12">
+        <ul class="flex gap-10 text-sm font-medium text-gray-600">
+          <li><a href="#about" class="hover:text-dark transition">About</a></li>
+          <li><a href="#projects" class="hover:text-dark transition">Projects</a></li>
+          <li><a href="#contact" class="hover:text-dark transition">Contact</a></li>
+        </ul>
+
+        <div class="flex items-center gap-4">
+        <a href="mailto:cannonfort@naver.com" class="w-10 h-10 bg-dark rounded-full flex items-center justify-center hover:scale-110 transition">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </a>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden text-gray-600">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </nav>
+
+    <ul id="mobile-menu" class="hidden md:hidden bg-bg px-8 pb-4 text-sm font-medium space-y-3">
+      <li><a href="#about" class="block hover:text-primary transition">About</a></li>
+      <li><a href="#projects" class="block hover:text-primary transition">Projects</a></li>
+      <li><a href="#contact" class="block hover:text-primary transition">Contact</a></li>
+    </ul>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="min-h-screen flex items-center pt-20 px-8">
+    <div class="max-w-6xl mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-12">
+
+      <!-- Left: Text -->
+      <div class="flex-1 fade-in">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-sm font-bold text-primary">하진</div>
+          <span class="text-gray-500 text-sm">서하진 ──</span>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-black text-dark leading-tight mb-6">
+          Student from<br>
+          South <span class="highlight">Korea</span>
+        </h1>
+
+        <p class="text-gray-500 text-lg max-w-md mb-10 leading-relaxed">
+          활발하고 사교적인 15살 중학생,<br>
+          매일 새로운 것을 배우며 성장하고 있어요.
+        </p>
+
+        <a href="#about" class="inline-block px-8 py-4 bg-primary text-white text-sm font-bold uppercase tracking-widest rounded-lg hover:bg-primary-dark transition shadow-lg">
+          View Profile
+        </a>
+      </div>
+
+      <!-- Right: Decorative -->
+      <div class="flex-1 flex justify-center fade-in">
+        <div class="relative">
+          <div class="w-72 h-72 md:w-96 md:h-96 bg-gradient-to-br from-blue-200 to-blue-400 rounded-full flex items-center justify-center shadow-2xl">
+            <span class="text-8xl md:text-9xl">🎓</span>
+          </div>
+          <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-yellow-300 rounded-xl flex items-center justify-center text-2xl shadow-lg animate-bounce">💡</div>
+          <div class="absolute -top-4 -right-4 w-14 h-14 bg-pink-300 rounded-xl flex items-center justify-center text-2xl shadow-lg">🎵</div>
+          <div class="absolute top-1/2 -right-8 w-12 h-12 bg-green-300 rounded-lg flex items-center justify-center text-xl shadow-lg">🌐</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Down -->
+    <div class="hidden md:flex flex-col items-center gap-2 absolute bottom-10 right-10 text-gray-400 text-xs">
+      <span class="tracking-widest">Scroll Down</span>
+      <span>↓</span>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-32 px-8 bg-white">
+    <div class="max-w-6xl mx-auto fade-in">
+      <h2 class="text-5xl md:text-6xl font-black text-dark text-center mb-16">
+        About <span class="highlight">Me</span>
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-bg rounded-2xl p-8 hover:shadow-xl transition">
+          <div class="text-4xl mb-4">😊</div>
+          <h3 class="text-lg font-bold mb-3">성격</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">활발하고 사교적이며, 어떤 상황에서든 융통성 있게 행동하는 편이에요.</p>
+        </div>
+
+        <div class="bg-bg rounded-2xl p-8 hover:shadow-xl transition">
+          <div class="text-4xl mb-4">🎤</div>
+          <h3 class="text-lg font-bold mb-3">관심사</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">남자 아이돌을 좋아하고, 음악 듣는 걸 좋아해요. 새로운 것을 배우는 것도 좋아합니다.</p>
+        </div>
+
+        <div class="bg-bg rounded-2xl p-8 hover:shadow-xl transition">
+          <div class="text-4xl mb-4">💻</div>
+          <h3 class="text-lg font-bold mb-3">목표</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">웹 개발에 관심을 갖고 조금씩 공부하며 나만의 웹사이트를 만들어 가고 있어요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-32 px-8 bg-bg">
+    <div class="max-w-4xl mx-auto text-center fade-in">
+      <h2 class="text-5xl md:text-6xl font-black text-dark mb-16">
+        <span class="highlight">Skills</span>
+      </h2>
+      <div class="inline-flex items-center gap-6 bg-white rounded-2xl px-12 py-8 shadow-lg">
+        <div class="text-6xl">🌐</div>
+        <div class="text-left">
+          <h3 class="text-2xl font-bold text-dark">HTML</h3>
+          <p class="text-gray-500 text-sm mt-1">웹 페이지 구조 설계</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-32 px-8 bg-white">
+    <div class="max-w-6xl mx-auto fade-in">
+      <h2 class="text-5xl md:text-6xl font-black text-dark text-center mb-16">
+        <span class="highlight">Projects</span>
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 cursor-pointer group">
+          <div class="h-48 bg-gradient-to-br from-blue-100 to-blue-300 flex items-center justify-center">
+            <span class="text-7xl group-hover:scale-110 transition-transform duration-300">📝</span>
+          </div>
+          <div class="p-7">
+            <span class="text-xs font-bold text-primary uppercase tracking-widest">Web</span>
+            <h3 class="text-xl font-bold mt-2 mb-3 text-dark">자기소개 페이지</h3>
+            <p class="text-sm text-gray-500 leading-relaxed mb-4">HTML을 사용해 만든 첫 번째 자기소개 웹 페이지입니다.</p>
+            <span class="text-xs bg-bg text-primary font-semibold px-4 py-1.5 rounded-full">HTML</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 cursor-pointer group">
+          <div class="h-48 bg-gradient-to-br from-pink-100 to-purple-200 flex items-center justify-center">
+            <span class="text-7xl group-hover:scale-110 transition-transform duration-300">🎨</span>
+          </div>
+          <div class="p-7">
+            <span class="text-xs font-bold text-purple-500 uppercase tracking-widest">Fan Page</span>
+            <h3 class="text-xl font-bold mt-2 mb-3 text-dark">아이돌 팬 페이지</h3>
+            <p class="text-sm text-gray-500 leading-relaxed mb-4">좋아하는 아이돌 그룹을 소개하는 팬 페이지입니다.</p>
+            <span class="text-xs bg-purple-50 text-purple-500 font-semibold px-4 py-1.5 rounded-full">HTML</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 cursor-pointer group">
+          <div class="h-48 bg-gradient-to-br from-green-100 to-teal-200 flex items-center justify-center">
+            <span class="text-7xl group-hover:scale-110 transition-transform duration-300">📋</span>
+          </div>
+          <div class="p-7">
+            <span class="text-xs font-bold text-teal-500 uppercase tracking-widest">Tool</span>
+            <h3 class="text-xl font-bold mt-2 mb-3 text-dark">할 일 목록</h3>
+            <p class="text-sm text-gray-500 leading-relaxed mb-4">하루 일정을 정리할 수 있는 간단한 할 일 목록 페이지입니다.</p>
+            <span class="text-xs bg-teal-50 text-teal-500 font-semibold px-4 py-1.5 rounded-full">HTML</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-32 px-8 bg-bg">
+    <div class="max-w-4xl mx-auto text-center fade-in">
+      <h2 class="text-5xl md:text-6xl font-black text-dark mb-6">
+        Let's <span class="highlight">Connect</span>
+      </h2>
+      <p class="text-gray-500 text-lg mb-14">궁금한 점이 있으면 편하게 연락해주세요!</p>
+
+      <a href="mailto:cannonfort@naver.com" class="inline-flex items-center gap-4 px-10 py-5 bg-primary text-white font-bold uppercase tracking-widest text-sm rounded-lg hover:bg-primary-dark transition shadow-lg hover:shadow-xl">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+        cannonfort@naver.com
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-16 text-center text-sm text-gray-400 bg-white border-t border-gray-100">
+    <p>&copy; 2026 서하진. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Scroll fade-in animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
